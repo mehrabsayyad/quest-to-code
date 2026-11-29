@@ -1,0 +1,158 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { readDemoScenario } from '../content/devDemo'
+import { TOTAL_QUESTS, evaluateChecks } from '../content/quests'
+import type { QuestId } from '../content/quests/types'
+import { useDraft } from '../hooks/useDraft'
+import { usePreview } from '../hooks/usePreview'
+import { useQuest } from '../hooks/useQuest'
+import { t } from '../i18n'
+import { ConsolePanel } from './editor/ConsolePanel'
+import { CodeEditor } from './editor/CodeEditor'
+import { EditorTabs } from './editor/EditorTabs'
+import { PreviewPanel } from './editor/PreviewPanel'
+import { QuestIndex } from './quest/QuestIndex'
+import { QuestLine } from './quest/QuestLine'
+import { TopBar } from './TopBar'
+
+/**
+ * The guard test pages (see content/devDemo.ts) are a development aid, not a
+ * feature: they are reachable only through a query string or hash, and this
+ * switch keeps them out of the shipped build. Set it to `true` for one build
+ * when checking a change to the guard, then put it back.
+ */
+const DEMOS_ENABLED: boolean = import.meta.env.DEV
+
+/** How long the "seal earned" line stays up after a quest is sealed. */
+const SEAL_NOTE_MS = 8000
+
+export function Bench() {
+  const { quest, sealed, sealedCount, selectQuest, sealCurrent } = useQuest()
+  const draft = useDraft(quest)
+  const preview = usePreview()
+
+  const { run, stop, clear, frameRef, status, entries } = preview
+  const { files, activeTab, saveState, savedAt, restored, setFile, setActiveTab, resetQuest } =
+    draft
+
+  const results = useMemo(() => evaluateChecks(quest, files), [quest, files])
+  const allPassed = results.length > 0 && results.every((result) => result.passed)
+
+  const [indexOpen, setIndexOpen] = useState(false)
+  const [sealNote, setSealNote] = useState<string | null>(null)
+
+  const runNow = useCallback(() => {
+    run(files)
+  }, [run, files])
+
+  // Asking first happens in the top bar (see TopBar), not in a native dialog:
+  // sandboxed pages and some in-app browsers silently ignore window.confirm.
+  const resetAll = useCallback(() => {
+    resetQuest()
+    stop()
+    clear()
+  }, [resetQuest, stop, clear])
+
+  const openQuest = useCallback(
+    (id: QuestId) => {
+      selectQuest(id)
+      setIndexOpen(false)
+    },
+    [selectQuest],
+  )
+
+  const seal = useCallback(() => {
+    if (!allPassed) return
+    setSealNote(t('quest.sealedNow', { seal: quest.seal }))
+    sealCurrent()
+  }, [allPassed, quest.seal, sealCurrent])
+
+  useEffect(() => {
+    if (sealNote === null) return undefined
+    const handle = window.setTimeout(() => setSealNote(null), SEAL_NOTE_MS)
+    return () => window.clearTimeout(handle)
+  }, [sealNote])
+
+  const demoRan = useRef(false)
+  useEffect(() => {
+    if (demoRan.current || !DEMOS_ENABLED) return
+    const scenario = readDemoScenario()
+    if (!scenario) return
+    demoRan.current = true
+    run(scenario.files, { guardLoops: scenario.guardLoops })
+  }, [run])
+
+  return (
+    <div className="app__shell">
+      <TopBar saveState={saveState} savedAt={savedAt} onReset={resetAll} />
+
+      <main className="app__main">
+        <section className="bench" aria-labelledby="quest-title">
+          <QuestLine
+            key={quest.id}
+            quest={quest}
+            results={results}
+            total={TOTAL_QUESTS}
+            sealed={sealed.includes(quest.id)}
+            sealedCount={sealedCount}
+            onSeal={seal}
+            onOpenIndex={() => setIndexOpen(true)}
+          />
+
+          {sealNote ? (
+            <p className="notice" role="status">
+              {sealNote}
+            </p>
+          ) : null}
+          {restored ? <p className="notice">{t('editor.draftRestored')}</p> : null}
+
+          <div className="bench__grid">
+            <div className="bench__pane">
+              <section className="panel workbench" aria-labelledby="workbench-heading">
+                <div className="workbench__bar">
+                  <h3 className="panel__title" id="workbench-heading">
+                    {t('editor.label')}
+                  </h3>
+                  <div className="workbench__actions">
+                    <EditorTabs active={activeTab} onChange={setActiveTab} />
+                    <button
+                      type="button"
+                      className="btn btn--ink"
+                      onClick={runNow}
+                      title={t('topbar.runShortcut')}
+                    >
+                      {t('topbar.run')}
+                    </button>
+                  </div>
+                </div>
+                <div className="editor" id="editor-target" tabIndex={-1}>
+                  <CodeEditor
+                    tab={activeTab}
+                    value={files[activeTab]}
+                    label={t('editor.label')}
+                    onChange={(value) => setFile(activeTab, value)}
+                    onRun={runNow}
+                  />
+                </div>
+                <div className="workbench__foot">{t('editor.hint')}</div>
+              </section>
+            </div>
+
+            <div className="bench__pane bench__pane--output">
+              <PreviewPanel frameRef={frameRef} status={status} onBreak={stop} />
+              <ConsolePanel entries={entries} onClear={clear} />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {indexOpen ? (
+        <QuestIndex
+          current={quest.id}
+          sealed={sealed}
+          onSelect={openQuest}
+          onClose={() => setIndexOpen(false)}
+        />
+      ) : null}
+    </div>
+  )
+}

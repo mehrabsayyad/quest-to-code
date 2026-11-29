@@ -1,0 +1,86 @@
+/*
+ * Design tokens: deep indigo ink on off-white paper, wax-seal red for marks of
+ * consequence, moss and amber for good/bad news. Everything else is derived
+ * from these so a later re-skin is one file.
+ */
+:root {
+  color-scheme: light;
+
+  /* Ink */
+  --ink: #241b3f;
+  --ink-2: #3a2f5c;
+  --ink-3: #584e78;
+  --ink-4: #6f6690;
+  --ink-faint: rgba(36, 27, 63, 0.54);
+  --ink-line: rgba(36, 27, 63, 0.26);
+  --ink-line-strong: rgba(36, 27, 63, 0.55);
+  --ink-wash: rgba(36, 27, 63, 0.06);
+  --hatch: rgba(36, 27, 63, 0.16);
+
+  /* Paper */
+  --paper: #f5eddd;
+  --paper-2: #efe4cd;
+  --paper-3: #e5d6ba;
+  --paper-hi: #fdf9f0;
+
+  /* Marks */
+  --seal: #7c2033;
+  --seal-soft: rgba(124, 32, 51, 0.12);
+  --moss: #3d5a34;
+  --moss-soft: rgba(61, 90, 52, 0.12);
+  --amber: #8a5a12;
+  --amber-soft: rgba(138, 90, 18, 0.14);
+
+  /* Type */
+  --font-black: 'UnifrakturMaguntia', 'Palatino Linotype', Palatino, serif;
+  --font-body: 'EB Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.2rem;
+  --fs-lg: clamp(1.45rem, 1.1rem + 1.4vw, 1.95rem);
+  --fs-xl: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+  --lh-tight: 1.16;
+  --lh-body: 1.58;
+  --tracking-black: 0.01em;
+  --tracking-caps: 0.12em;
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  /* Form: engraving wants nearly square corners */
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-lg: 5px;
+  --border: 1px solid var(--ink-line);
+  --border-strong: 1.5px solid var(--ink-line-strong);
+  --shadow-ink: 0 1px 0 rgba(36, 27, 63, 0.14);
+  --shadow-panel: 0 2px 0 rgba(36, 27, 63, 0.1), 0 8px 24px -18px rgba(36, 27, 63, 0.6);
+  --focus-color: var(--seal);
+
+  /* Motion */
+  --dur: 140ms;
+  --dur-slow: 260ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* Layout */
+  --topbar-h: 4.25rem;
+  --page-max: 96rem;
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}

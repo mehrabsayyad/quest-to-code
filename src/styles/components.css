@@ -1,0 +1,602 @@
+/* Layout, panels and the vintage furniture: worn borders, pressed buttons. */
+
+.app {
+  min-height: 100dvh;
+}
+
+.app__shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app__main {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--gutter);
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: calc(var(--sp-3) - 0.15rem) var(--gutter);
+  border-bottom: 1px solid var(--ink-line-strong);
+  background: linear-gradient(180deg, rgba(253, 249, 240, 0.92), rgba(245, 237, 221, 0.5));
+  box-shadow: 0 1px 0 rgba(36, 27, 63, 0.06);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.topbar__crest {
+  flex: none;
+  width: 2.05rem;
+  height: 2.25rem;
+  color: var(--ink);
+}
+
+.topbar__names {
+  min-width: 0;
+}
+
+.topbar__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.05rem);
+  line-height: 1;
+}
+
+.topbar__tagline {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.topbar__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: var(--paper-hi);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill--quiet {
+  border-style: dashed;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.save {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.save--unavailable {
+  color: var(--seal);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 2.25rem;
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink-wash);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-hi);
+}
+
+.btn--ink:hover {
+  background: var(--ink-2);
+}
+
+.btn--seal {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fdf6f0;
+}
+
+.btn--seal:hover {
+  background: #63202c;
+}
+
+.btn--quiet {
+  border-color: transparent;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.btn--quiet:hover {
+  border-color: var(--ink-line);
+  background: var(--ink-wash);
+  color: var(--ink);
+}
+
+.btn--small {
+  min-height: 1.9rem;
+  padding: 0.12rem 0.5rem;
+  font-size: var(--fs-xs);
+}
+
+/* A disabled button is a promise not yet kept, not a broken control. */
+.btn:disabled,
+.btn:disabled:hover,
+.btn:disabled:active {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background: transparent;
+  border-color: var(--ink-line);
+  color: var(--ink-4);
+}
+
+/* Two-step "Start over", inline so it works without a native dialog. */
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.2rem 0.25rem 0.2rem 0.6rem;
+  border: 1px solid var(--seal);
+  border-radius: var(--radius);
+  background: var(--seal-soft);
+}
+
+.confirm__text {
+  color: var(--seal);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- bench ---------- */
+
+.bench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+}
+
+.bench__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-height: 0;
+}
+
+.bench__pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.notice {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-panel);
+}
+
+/* The inner hairline that makes a plain box look pressed into paper. */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ink-line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- workbench ---------- */
+
+.workbench {
+  min-height: 0;
+}
+
+.workbench__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.workbench__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.workbench__foot {
+  padding: 0.3rem var(--sp-3);
+  border-top: 1px solid var(--ink-line);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.tab {
+  min-height: 1.9rem;
+  padding: 0.12rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.tab:hover {
+  background: rgba(253, 249, 240, 0.75);
+  color: var(--ink);
+}
+
+.tab--active {
+  border-color: var(--ink-line-strong);
+  background: var(--paper-hi);
+  color: var(--ink);
+}
+
+/* ---------- editor ---------- */
+
+.editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editor:focus-visible {
+  outline-offset: -2px;
+}
+
+.editor__host {
+  height: 100%;
+}
+
+.editor .cm-editor {
+  height: 100%;
+  background: transparent;
+  color: var(--ink);
+}
+
+.editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.editor .cm-scroller {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.editor .cm-content {
+  padding: 0.65rem 0;
+}
+
+.editor .cm-gutters {
+  border-right: 1px solid var(--ink-line);
+  background: transparent;
+  color: var(--ink-4);
+}
+
+.editor .cm-activeLine {
+  background: rgba(36, 27, 63, 0.045);
+}
+
+.editor .cm-activeLineGutter {
+  background: transparent;
+  color: var(--ink-2);
+}
+
+/* ---------- preview ---------- */
+
+.preview {
+  min-height: 0;
+}
+
+.preview__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: #fdf9f0;
+}
+
+.preview__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fdf9f0;
+}
+
+.preview__veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  text-align: center;
+  background: rgba(245, 237, 221, 0.96);
+}
+
+.preview__empty {
+  margin: 0;
+  max-width: 28ch;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.preview__alert-title {
+  margin: 0;
+  font-family: var(--font-black);
+  font-weight: 400;
+  font-size: 1.55rem;
+  color: var(--seal);
+}
+
+.preview__alert-body {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- console ---------- */
+
+.console {
+  flex: none;
+}
+
+.console__log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.console__empty {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.console__row {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted var(--ink-line);
+}
+
+.console__row:last-child {
+  border-bottom: 0;
+}
+
+.console__mark {
+  padding-top: 0.1rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.console__body {
+  min-width: 0;
+}
+
+.console__text {
+  display: block;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.console__detail {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.console__row--warn .console__text {
+  color: var(--amber);
+}
+
+.console__row--error .console__text {
+  color: var(--seal);
+}
+
+.console__row--error .console__mark {
+  color: var(--seal);
+}
+
+.console__hint {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--ink-line);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- narrow screens: stack and scroll ---------- */
+
+@media (max-width: 61.999rem) {
+  .editor {
+    flex: none;
+    height: 58vh;
+    min-height: 18rem;
+  }
+
+  .preview {
+    flex: none;
+    height: 46vh;
+    min-height: 15rem;
+  }
+
+  .console {
+    flex: none;
+    height: 13rem;
+  }
+
+  .bench__pane--output {
+    gap: var(--sp-5);
+  }
+}
+
+/* ---------- wide screens: fixed shell, panes scroll internally ---------- */
+
+@media (min-width: 62rem) {
+  .app__shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app__main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+
+  .bench {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .bench__grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .workbench {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .preview {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .console {
+    height: clamp(10rem, 32%, 18rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .editor .cm-scroller {
+    font-size: 1rem;
+  }
+
+  .topbar__tagline {
+    display: none;
+  }
+}

@@ -1,0 +1,307 @@
+/*
+ * The quest band above the bench, and the sheet of ten quests over it.
+ *
+ * The quest is the page's real heading, so it is where the eye lands first; the
+ * checks sit under it in the same column as the work they are about.
+ */
+
+.quest {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--ink-line-strong);
+  border-left: 3px solid var(--seal);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-panel);
+}
+
+.quest__head {
+  flex: 0 1 16rem;
+  min-width: 0;
+}
+
+.quest__step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quest__seal-name {
+  color: var(--seal);
+}
+
+.quest__title {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+}
+
+.quest__concept {
+  margin: 0.15rem 0 0;
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+}
+
+.quest__brief {
+  flex: 1 1 24rem;
+  min-width: 0;
+  max-height: 22vh;
+  overflow: auto;
+}
+
+.quest__story {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.quest__task {
+  margin: var(--sp-2) 0 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.quest__task-label {
+  margin-right: 0.4rem;
+  color: var(--seal);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quest__hints {
+  margin: var(--sp-2) 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.quest__hints li + li {
+  margin-top: var(--sp-1);
+}
+
+.quest__foot {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--ink-line);
+}
+
+.quest__marks {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.quest__marks-title {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: baseline;
+  max-width: 46ch;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.check__mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 2px;
+  font-size: 0.6rem;
+  line-height: 1;
+  transform: translateY(0.12rem);
+}
+
+.check--passed {
+  color: var(--moss);
+}
+
+.check--passed .check__mark {
+  border-color: var(--moss);
+  background: var(--moss-soft);
+  color: var(--moss);
+}
+
+.quest__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.quest__sealed {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--seal);
+  border-radius: var(--radius);
+  background: var(--seal-soft);
+  color: var(--seal);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- the index of ten quests ---------- */
+
+.quests {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(36, 27, 63, 0.42);
+}
+
+.quests__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(46rem, 100%);
+  max-height: min(84vh, 52rem);
+  overflow: auto;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  box-shadow: 0 24px 60px -30px rgba(36, 27, 63, 0.9);
+}
+
+.quests__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.quests__title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.quests__lead {
+  margin: 0.15rem 0 0;
+  max-width: 52ch;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.quests__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  list-style: none;
+}
+
+.quests__item {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.quests__item:hover {
+  background: var(--paper-2);
+}
+
+.quests__item--current {
+  border-color: var(--seal);
+  background: var(--paper-hi);
+  box-shadow: inset 3px 0 0 var(--seal);
+}
+
+.quests__num {
+  color: var(--ink-3);
+  font-family: var(--font-black);
+  font-size: 1.35rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.quests__text {
+  min-width: 0;
+}
+
+.quests__name {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.quests__concept {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+}
+
+.quests__seal {
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.quests__seal--earned {
+  color: var(--seal);
+}
+
+/* On a phone the band scrolls with the page instead of inside itself. */
+@media (max-width: 61.999rem) {
+  .quest__brief {
+    max-height: none;
+  }
+}
