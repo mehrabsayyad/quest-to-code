@@ -54,7 +54,8 @@
 .quest__brief {
   flex: 1 1 24rem;
   min-width: 0;
-  max-height: 22vh;
+  /* Story, the idea, then the task: the task must not sit below a fold. */
+  max-height: min(30vh, 20rem);
   overflow: auto;
 }
 
@@ -65,8 +66,37 @@
   line-height: 1.55;
 }
 
+/* The idea behind the quest: the scribe's note, read before the task. */
+.quest__lesson {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 2px solid var(--ink-line-strong);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-2);
+}
+
+.quest__lesson p {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.quest__lesson p:last-child {
+  margin-bottom: 0;
+}
+
+.quest__lesson-title {
+  margin: 0 0 var(--sp-1);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .quest__task {
-  margin: var(--sp-2) 0 0;
+  margin: var(--sp-3) 0 0;
   color: var(--ink);
   font-size: var(--fs-sm);
   line-height: 1.5;
@@ -297,6 +327,13 @@
 
 .quests__seal--earned {
   color: var(--seal);
+}
+
+/* The one thing in the index that is not one of the ten. */
+.quests__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--sp-4) var(--sp-4);
 }
 
 /* On a phone the band scrolls with the page instead of inside itself. */

@@ -6,6 +6,8 @@ import { Crest } from './art/Crest'
 export interface TopBarProps {
   saveState: SaveState
   savedAt: number | null
+  sealedCount: number
+  total: number
   onReset: () => void
 }
 
@@ -18,7 +20,13 @@ function saveText(state: SaveState, savedAt: number | null, now: number): string
   return t('autosave.saved', { when: t('time.minutesAgo', { n: Math.round(seconds / 60) }) })
 }
 
-export function TopBar({ saveState, savedAt, onReset }: TopBarProps) {
+export function TopBar({
+  saveState,
+  savedAt,
+  sealedCount,
+  total,
+  onReset,
+}: TopBarProps) {
   const [now, setNow] = useState(() => Date.now())
   const [confirming, setConfirming] = useState(false)
 
@@ -44,7 +52,7 @@ export function TopBar({ saveState, savedAt, onReset }: TopBarProps) {
         </div>
       </div>
       <div className="topbar__side">
-        <span className="pill">{t('app.stage')}</span>
+        <span className="pill">{t('app.seals', { sealed: sealedCount, total })}</span>
         <span className={`save save--${saveState}`} aria-live="polite">
           {saveText(saveState, savedAt, now)}
         </span>

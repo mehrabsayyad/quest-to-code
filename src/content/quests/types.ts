@@ -82,6 +82,8 @@ export interface Quest {
   /** The idea, in a handful of words. */
   concept: string
   story: string
+  /** The idea behind the quest, in words for someone who has never met it. */
+  lesson: string
   task: string
   /** The scribe's ladder, revealed one rung at a time. */
   hints: readonly string[]

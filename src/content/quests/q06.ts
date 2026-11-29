@@ -10,6 +10,11 @@ export const q06: Quest = {
   story: `A formula is one job written once and used as often as the keep needs it. The scribe has three of them, all for ink, and refuses to explain the second one.
 
 You write a function once: a name, a parameter in brackets, a body. It does nothing until you call it. What it hands back is what it returns.`,
+  lesson: `A function is one job, written once and given a name: function compose(name) { … }. The name in the brackets is a parameter — the hole where a value goes in. It is not filled yet; it is filled each time you use the function.
+
+return is what the function hands back. A function with no return still works, but it hands back nothing, and nothing is hard to write onto a page.
+
+A function does nothing until it is called. compose("Aldric") is the call, and it is the brackets that run it: written and never called, a formula stays in the drawer.`,
   task: 'Write a function that takes at least one parameter and returns a line of text, then call it.',
   hints: [
     'function compose(name) { return "Deed of " + name } — the parameter is the hole in the formula, the return is what comes out.',

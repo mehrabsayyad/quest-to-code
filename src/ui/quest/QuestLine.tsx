@@ -10,6 +10,7 @@ export interface QuestLineProps {
   sealedCount: number
   onSeal: () => void
   onOpenIndex: () => void
+  onOpenMentor: () => void
 }
 
 /**
@@ -25,6 +26,7 @@ export function QuestLine({
   sealedCount,
   onSeal,
   onOpenIndex,
+  onOpenMentor,
 }: QuestLineProps) {
   const [revealed, setRevealed] = useState(0)
 
@@ -51,6 +53,12 @@ export function QuestLine({
             {paragraph}
           </p>
         ))}
+        <div className="quest__lesson">
+          <h4 className="quest__lesson-title">{t('quest.lessonLabel')}</h4>
+          {quest.lesson.split('\n\n').map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
         <p className="quest__task">
           <span className="quest__task-label">{t('quest.taskLabel')}</span>
           {quest.task}
@@ -88,9 +96,12 @@ export function QuestLine({
               className="btn btn--quiet btn--small"
               onClick={() => setRevealed((count) => count + 1)}
             >
-              {t('quest.askScribe')}
+              {t('quest.askHint')}
             </button>
           ) : null}
+          <button type="button" className="btn btn--quiet btn--small" onClick={onOpenMentor}>
+            {t('quest.openMentor')}
+          </button>
           <button type="button" className="btn btn--quiet btn--small" onClick={onOpenIndex}>
             {t('quest.openIndex', { sealed: sealedCount, total })}
           </button>

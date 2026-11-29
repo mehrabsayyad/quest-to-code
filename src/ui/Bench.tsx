@@ -2,16 +2,23 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { readDemoScenario } from '../content/devDemo'
 import { TOTAL_QUESTS, evaluateChecks } from '../content/quests'
 import type { QuestId } from '../content/quests/types'
+import { THRESHOLD, THRESHOLD_DRAFT_ID, THRESHOLD_STARTER } from '../content/threshold'
 import { useDraft } from '../hooks/useDraft'
+import { useMentor } from '../hooks/useMentor'
+import { useMentorSettings } from '../hooks/useMentorSettings'
 import { usePreview } from '../hooks/usePreview'
 import { useQuest } from '../hooks/useQuest'
+import { useThreshold } from '../hooks/useThreshold'
 import { t } from '../i18n'
 import { ConsolePanel } from './editor/ConsolePanel'
 import { CodeEditor } from './editor/CodeEditor'
 import { EditorTabs } from './editor/EditorTabs'
 import { PreviewPanel } from './editor/PreviewPanel'
+import { MentorPanel } from './mentor/MentorPanel'
+import { MentorSettings } from './mentor/MentorSettings'
 import { QuestIndex } from './quest/QuestIndex'
 import { QuestLine } from './quest/QuestLine'
+import { ThresholdLine } from './quest/ThresholdLine'
 import { TopBar } from './TopBar'
 
 /**
@@ -27,17 +34,29 @@ const SEAL_NOTE_MS = 8000
 
 export function Bench() {
   const { quest, sealed, sealedCount, selectQuest, sealCurrent } = useQuest()
-  const draft = useDraft(quest)
+  const threshold = useThreshold()
+  // A beginner starts at the threshold, and the bench is the same bench: the
+  // only thing that changes is what the band above it is about.
+  const lesson = threshold.active ? THRESHOLD[threshold.step] : quest
+  const target = useMemo(
+    () => (threshold.active ? { id: THRESHOLD_DRAFT_ID, starter: THRESHOLD_STARTER } : quest),
+    [threshold.active, quest],
+  )
+  const draft = useDraft(target)
   const preview = usePreview()
+  const mentorSettings = useMentorSettings()
+  const mentor = useMentor(mentorSettings.settings, quest.id)
 
   const { run, stop, clear, frameRef, status, entries } = preview
-  const { files, activeTab, saveState, savedAt, restored, setFile, setActiveTab, resetQuest } =
+  const { files, activeTab, saveState, savedAt, restored, setFile, setActiveTab, resetDraft } =
     draft
 
-  const results = useMemo(() => evaluateChecks(quest, files), [quest, files])
+  const results = useMemo(() => evaluateChecks(lesson, files), [lesson, files])
   const allPassed = results.length > 0 && results.every((result) => result.passed)
 
   const [indexOpen, setIndexOpen] = useState(false)
+  const [mentorOpen, setMentorOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [sealNote, setSealNote] = useState<string | null>(null)
 
   const runNow = useCallback(() => {
@@ -47,10 +66,10 @@ export function Bench() {
   // Asking first happens in the top bar (see TopBar), not in a native dialog:
   // sandboxed pages and some in-app browsers silently ignore window.confirm.
   const resetAll = useCallback(() => {
-    resetQuest()
+    resetDraft()
     stop()
     clear()
-  }, [resetQuest, stop, clear])
+  }, [resetDraft, stop, clear])
 
   const openQuest = useCallback(
     (id: QuestId) => {
@@ -83,20 +102,43 @@ export function Bench() {
 
   return (
     <div className="app__shell">
-      <TopBar saveState={saveState} savedAt={savedAt} onReset={resetAll} />
+      <TopBar
+        saveState={saveState}
+        savedAt={savedAt}
+        sealedCount={sealedCount}
+        total={TOTAL_QUESTS}
+        onReset={resetAll}
+      />
 
       <main className="app__main">
-        <section className="bench" aria-labelledby="quest-title">
-          <QuestLine
-            key={quest.id}
-            quest={quest}
-            results={results}
-            total={TOTAL_QUESTS}
-            sealed={sealed.includes(quest.id)}
-            sealedCount={sealedCount}
-            onSeal={seal}
-            onOpenIndex={() => setIndexOpen(true)}
-          />
+        <section
+          className="bench"
+          aria-labelledby={threshold.active ? 'threshold-title' : 'quest-title'}
+        >
+          {threshold.active ? (
+            <ThresholdLine
+              key={lesson.id}
+              step={THRESHOLD[threshold.step]}
+              number={threshold.step + 1}
+              total={threshold.total}
+              results={results}
+              last={threshold.step + 1 === threshold.total}
+              onNext={threshold.next}
+              onSkip={threshold.skip}
+            />
+          ) : (
+            <QuestLine
+              key={quest.id}
+              quest={quest}
+              results={results}
+              total={TOTAL_QUESTS}
+              sealed={sealed.includes(quest.id)}
+              sealedCount={sealedCount}
+              onSeal={seal}
+              onOpenIndex={() => setIndexOpen(true)}
+              onOpenMentor={() => setMentorOpen(true)}
+            />
+          )}
 
           {sealNote ? (
             <p className="notice" role="status">
@@ -150,7 +192,41 @@ export function Bench() {
           current={quest.id}
           sealed={sealed}
           onSelect={openQuest}
+          onOpenThreshold={() => {
+            threshold.reopen()
+            setIndexOpen(false)
+          }}
           onClose={() => setIndexOpen(false)}
+        />
+      ) : null}
+
+      {mentorOpen ? (
+        <MentorPanel
+          settings={mentorSettings.settings}
+          messages={mentor.messages}
+          status={mentor.status}
+          onAsk={(question) =>
+            mentor.ask(question, {
+              quest,
+              files,
+              results,
+              entries,
+              sealed: sealed.includes(quest.id),
+            })
+          }
+          onStop={mentor.stop}
+          onClear={mentor.clear}
+          onOpenSettings={() => setSettingsOpen(true)}
+          onClose={() => setMentorOpen(false)}
+        />
+      ) : null}
+
+      {settingsOpen ? (
+        <MentorSettings
+          settings={mentorSettings.settings}
+          onSave={mentorSettings.save}
+          onForget={mentorSettings.forget}
+          onClose={() => setSettingsOpen(false)}
         />
       ) : null}
     </div>

@@ -10,6 +10,11 @@ export const q08: Quest = {
   story: `Two roads leave the gatehouse and only one of them is a road. The Judge's rule is short: a condition is a question the machine can answer yes or no, and every question here is asked with ===, never with the loose ==.
 
 If the answer is yes, one thing happens. Otherwise, another. The machine will not decide for you, and it will not be flattered.`,
+  lesson: `A condition is a question with two answers, true or false. === asks whether two values are the same, type and all, and here that is the only way to ask. == also compares, but it converts the types first, which is how a number quietly becomes a word and a gate lets in the wrong visitor.
+
+if runs the block after it when the answer is true; else runs when it is not. else if is a second question, asked only when the first was false.
+
+A block runs at the moment the page reads it. The text a visitor types is in input.value, and it is empty when the page loads — read it inside the click, when there is something in the box, never once at the top.`,
   task: 'Read the visitor\'s name from the input, decide with an if and an else, and write the verdict into #verdict.',
   hints: [
     'if (name === "Aldric") { … } else { … } — the comparison is three equals signs. Two compares after converting types, which is how surprises get in.',

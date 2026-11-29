@@ -7,6 +7,8 @@ export interface QuestIndexProps {
   current: QuestId
   sealed: readonly QuestId[]
   onSelect: (id: QuestId) => void
+  /** Walk the threshold again, from the first step. */
+  onOpenThreshold: () => void
   onClose: () => void
 }
 
@@ -16,7 +18,13 @@ export interface QuestIndexProps {
  * Not a native <dialog>: the app avoids native dialogs entirely, because a
  * sandboxed page and some in-app browsers drop them without a word.
  */
-export function QuestIndex({ current, sealed, onSelect, onClose }: QuestIndexProps) {
+export function QuestIndex({
+  current,
+  sealed,
+  onSelect,
+  onOpenThreshold,
+  onClose,
+}: QuestIndexProps) {
   const closeRef = useRef<HTMLButtonElement | null>(null)
 
   useEffect(() => {
@@ -81,6 +89,12 @@ export function QuestIndex({ current, sealed, onSelect, onClose }: QuestIndexPro
             )
           })}
         </ul>
+
+        <div className="quests__foot">
+          <button type="button" className="btn btn--quiet btn--small" onClick={onOpenThreshold}>
+            {t('threshold.reopen')}
+          </button>
+        </div>
       </div>
     </div>
   )

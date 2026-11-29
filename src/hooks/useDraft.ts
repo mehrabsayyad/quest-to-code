@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { DraftFiles, Quest, TabId } from '../content/quests/types'
+import type { DraftFiles, TabId } from '../content/quests/types'
 import {
   loadDraft,
   saveDraft,
@@ -11,6 +11,17 @@ import {
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'unavailable'
 
+/**
+ * What the bench can open: a quest, or the threshold before the quests.
+ *
+ * Everything the editor needs from either is an id, so that a draft has
+ * somewhere to live, and the code it starts from.
+ */
+export interface DraftTarget {
+  id: string
+  starter: DraftFiles
+}
+
 export interface DraftController {
   files: DraftFiles
   activeTab: TabId
@@ -19,20 +30,20 @@ export interface DraftController {
   restored: boolean
   setFile: (tab: TabId, value: string) => void
   setActiveTab: (tab: TabId) => void
-  /** Put the open quest back to its starter, discarding its draft. */
-  resetQuest: () => void
+  /** Put the open target back to its starter, discarding its draft. */
+  resetDraft: () => void
 }
 
 const DEBOUNCE_MS = 300
 const RESTORED_NOTE_MS = 9000
 
-/** True when a stored draft differs from the quest's untouched starter. */
+/** True when a stored draft differs from the target's untouched starter. */
 function differs(saved: DraftFiles | undefined, starter: DraftFiles): boolean {
   if (!saved) return false
   return saved.html !== starter.html || saved.css !== starter.css || saved.js !== starter.js
 }
 
-/** A copy of the map without one quest's entry. */
+/** A copy of the map without one target's entry. */
 function withoutDraft(drafts: DraftMap, id: string): DraftMap {
   const next: DraftMap = {}
   for (const key of Object.keys(drafts)) {
@@ -52,13 +63,17 @@ function withoutTab(tabs: TabMap, id: string): TabMap {
 }
 
 /**
- * The three ledgers, held per quest.
+ * The three ledgers, held per target.
  *
- * The open quest is not state here: it is handed in, so the hook cannot fall
- * out of step with the quest the bench is showing. A quest with no draft yet
- * simply shows its starter, which is why nothing has to be seeded on a switch.
+ * The open target is not state here: it is handed in, so the hook cannot fall
+ * out of step with what the bench is showing. A target with no draft yet simply
+ * shows its starter, which is why nothing has to be seeded on a switch.
+ *
+ * The five steps of the threshold hand in one id, which is what makes their
+ * draft a single page that grows from step to step instead of five pages that
+ * each begin again.
  */
-export function useDraft(quest: Quest): DraftController {
+export function useDraft(target: DraftTarget): DraftController {
   const [initial] = useState<StoredDraft | null>(() => loadDraft())
   const [drafts, setDrafts] = useState<DraftMap>(() => initial?.drafts ?? {})
   const [tabs, setTabs] = useState<TabMap>(() => initial?.tabs ?? {})
@@ -69,13 +84,13 @@ export function useDraft(quest: Quest): DraftController {
   // Only worth saying "your draft was restored" if the draft is not simply the
   // starter we wrote there ourselves the last time this page ran.
   const [restoredFor, setRestoredFor] = useState<string | null>(() => {
-    const saved = initial ? initial.drafts[quest.id] : undefined
-    return differs(saved, quest.starter) ? quest.id : null
+    const saved = initial ? initial.drafts[target.id] : undefined
+    return differs(saved, target.starter) ? target.id : null
   })
 
-  const files: DraftFiles = drafts[quest.id] ?? quest.starter
-  const activeTab: TabId = tabs[quest.id] ?? 'html'
-  const restored = restoredFor === quest.id
+  const files: DraftFiles = drafts[target.id] ?? target.starter
+  const activeTab: TabId = tabs[target.id] ?? 'html'
+  const restored = restoredFor === target.id
 
   // Latest values, so the pagehide flush never writes stale code.
   const draftsRef = useRef(drafts)
@@ -134,32 +149,32 @@ export function useDraft(quest: Quest): DraftController {
   const setFile = useCallback(
     (tab: TabId, value: string) => {
       setDrafts((previous) => {
-        const base = previous[quest.id] ?? quest.starter
+        const base = previous[target.id] ?? target.starter
         if (base[tab] === value) return previous
-        return { ...previous, [quest.id]: { ...base, [tab]: value } }
+        return { ...previous, [target.id]: { ...base, [tab]: value } }
       })
     },
-    [quest],
+    [target],
   )
 
   const changeTab = useCallback(
     (tab: TabId) => {
       setTabs((previous) => {
-        if (previous[quest.id] === tab) return previous
-        return { ...previous, [quest.id]: tab }
+        if (previous[target.id] === tab) return previous
+        return { ...previous, [target.id]: tab }
       })
     },
-    [quest.id],
+    [target.id],
   )
 
-  const resetQuest = useCallback(() => {
-    const questId = quest.id
-    setDrafts((previous) => withoutDraft(previous, questId))
-    setTabs((previous) => withoutTab(previous, questId))
+  const resetDraft = useCallback(() => {
+    const id = target.id
+    setDrafts((previous) => withoutDraft(previous, id))
+    setTabs((previous) => withoutTab(previous, id))
     setSavedAt(null)
     setRestoredFor(null)
     setSaveState(storageAvailable() ? 'idle' : 'unavailable')
-  }, [quest.id])
+  }, [target.id])
 
   return {
     files,
@@ -169,6 +184,6 @@ export function useDraft(quest: Quest): DraftController {
     restored,
     setFile,
     setActiveTab: changeTab,
-    resetQuest,
+    resetDraft,
   }
 }

@@ -1,0 +1,322 @@
+/*
+ * The scribe: the sheet it talks in, and the smaller sheet where it is given an
+ * address.
+ *
+ * Both are sheets over the bench, like the index of quests, because the bench has
+ * no column left to give them. Nothing the scribe says is rendered as markup:
+ * its words come from an address of the player's choosing, and are shown as text.
+ */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(36, 27, 63, 0.42);
+}
+
+.sheet__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(36rem, 100%);
+  max-height: min(88vh, 48rem);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  box-shadow: 0 24px 60px -30px rgba(36, 27, 63, 0.9);
+}
+
+.sheet--setup .sheet__panel {
+  width: min(31rem, 100%);
+}
+
+.sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.sheet__lead {
+  margin: 0.15rem 0 0;
+  max-width: 46ch;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+/* ---------- the conversation ---------- */
+
+.scribe__setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--ink-line);
+  background: var(--paper-2);
+}
+
+.scribe__setup-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.scribe__setup-body {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.scribe__setup .btn {
+  align-self: flex-start;
+}
+
+.scribe__log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 8rem;
+  overflow: auto;
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.scribe__empty {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.scribe__turn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.scribe__who {
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scribe__turn--assistant .scribe__who {
+  color: var(--seal);
+}
+
+.scribe__text {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scribe__waiting {
+  color: var(--ink-3);
+}
+
+.scribe__failure {
+  margin-top: 0.2rem;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--seal);
+  border-radius: var(--radius);
+  background: var(--seal-soft);
+}
+
+.scribe__failure-text {
+  margin: 0;
+  color: var(--seal);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.scribe__detail {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.scribe__composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--ink-line);
+}
+
+.scribe__field {
+  width: 100%;
+  min-height: 3.1rem;
+  max-height: 9rem;
+  resize: vertical;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.scribe__field::placeholder {
+  color: var(--ink-4);
+}
+
+.scribe__composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.scribe__hint {
+  margin: 0;
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- the address ---------- */
+
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  overflow: auto;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.setup__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.setup__label {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.setup__input {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.setup__help {
+  margin: 0;
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.setup__check {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.setup__check input {
+  transform: translateY(0.1rem);
+}
+
+.setup__note {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.setup__note p {
+  margin: 0;
+}
+
+.setup__problem {
+  border-color: var(--seal);
+  background: var(--seal-soft);
+  color: var(--seal);
+}
+
+.setup__answer {
+  border-color: var(--moss);
+  background: var(--moss-soft);
+  color: var(--moss);
+}
+
+.setup__detail {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.setup__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--ink-line);
+}
+
+/* ---------- a phone: the sheet rises from the bottom ---------- */
+
+@media (max-width: 40rem) {
+  .sheet {
+    align-items: flex-end;
+    padding: var(--sp-2);
+  }
+
+  .sheet__panel,
+  .sheet--setup .sheet__panel {
+    width: 100%;
+    max-height: 92vh;
+  }
+
+  .sheet__head {
+    flex-wrap: wrap;
+  }
+}

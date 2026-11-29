@@ -279,6 +279,11 @@ export function callsFunction(nodes: readonly AstNode[], name: string): boolean 
   return nodes.some((node) => node.type === 'CallExpression' && callName(node) === name)
 }
 
+/** How many times the tab calls a function, which is how a count is checked. */
+export function callCount(nodes: readonly AstNode[], name: string): number {
+  return nodes.filter((node) => node.type === 'CallExpression' && callName(node) === name).length
+}
+
 export function hasMemberProperty(nodes: readonly AstNode[], property: string): boolean {
   return nodes.some((node) => propertyName(node) === property)
 }

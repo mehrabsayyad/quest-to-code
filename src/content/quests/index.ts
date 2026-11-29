@@ -9,7 +9,7 @@ import { q07 } from './q07'
 import { q08 } from './q08'
 import { q09 } from './q09'
 import { q10 } from './q10'
-import type { CheckResult, DraftFiles, Quest, QuestId } from './types'
+import type { CheckResult, DraftFiles, Quest, QuestCheck, QuestId } from './types'
 
 /**
  * The ten quests, in the order they are meant to be taken.
@@ -35,10 +35,18 @@ export function questAfter(id: QuestId): Quest | null {
   return index >= 0 && index + 1 < QUESTS.length ? QUESTS[index + 1] : null
 }
 
-/** Run a quest's checks against the three ledgers. */
-export function evaluateChecks(quest: Quest, files: DraftFiles): CheckResult[] {
+/**
+ * Run a lesson's checks against the three ledgers.
+ *
+ * A lesson is anything with checks: a quest, or one step of the threshold,
+ * which has exactly one mark of its own.
+ */
+export function evaluateChecks(
+  lesson: { checks: readonly QuestCheck[] },
+  files: DraftFiles,
+): CheckResult[] {
   const context = buildContext(files)
-  return quest.checks.map((check) => {
+  return lesson.checks.map((check) => {
     let passed = false
     try {
       passed = check.test(context)

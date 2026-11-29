@@ -4,6 +4,7 @@ import { App } from './App'
 import './styles/index.css'
 import './styles/components.css'
 import './styles/quest.css'
+import './styles/mentor.css'
 
 const container = document.getElementById('root')
 

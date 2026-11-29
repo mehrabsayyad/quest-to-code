@@ -600,3 +600,38 @@
     display: none;
   }
 }
+
+
+/* ---------- the last resort: a page that failed ---------- */
+
+.crash {
+  max-width: 34rem;
+  margin: var(--sp-8) auto;
+  padding: var(--sp-5);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-panel);
+  text-align: center;
+}
+
+.crash__title {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--font-black);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--seal);
+}
+
+.crash__body {
+  margin: 0 0 var(--sp-4);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.crash__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}

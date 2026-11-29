@@ -10,6 +10,11 @@ export const q03: Quest = {
   story: `The Sign Painter has left three pots of pigment on the bench and a note: a page with no colour is a page nobody reads. Then she left, which is the traditional way these things are taught.
 
 Your CSS is the brush. A selector says what to paint; a class says "this part, wherever it moves".`,
+  lesson: `A CSS rule has two halves: a selector that names what to paint, and a block of declarations that paints it. body names the page itself; h1 names every heading on it; .banner names whatever element carries class="banner".
+
+The dot is what turns a name into a class, and it is the half of this quest that people forget. class="banner" in the HTML is written .banner in the CSS — same word, one dot, and it paints every element that carries it.
+
+Two colours are worth keeping apart: color is the words themselves, background-color is what sits behind them.`,
   task: 'Paint the page: give the body a background colour, put a class on an element, and write a rule for that class.',
   hints: [
     'In the HTML a class looks like class="banner". In the CSS it is .banner — the dot is the whole trick, and forgetting it is the other whole trick.',

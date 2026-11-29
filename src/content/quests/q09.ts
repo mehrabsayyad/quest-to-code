@@ -10,6 +10,11 @@ export const q09: Quest = {
   story: `Three deeds. Three lines. Written by hand that is a page; written a hundred times it is a life wasted, which is what the Wheelwright says before every wheel.
 
 An array holds the deeds in order. A loop walks them: one turn per item, the same instruction each time. This is also the first place a careless loop can freeze the page — the machine has a guard for that, and it will tell you when it trips.`,
+  lesson: `An array keeps values in order: ["Sharpen the quill", "Feed the machine", "Answer the bell"]. Square brackets, commas between the items, and the order is the order you wrote.
+
+A loop turns once for every item. for (const deed of deeds) { … } runs the block once per deed, with deed standing for the item of that turn; forEach is the same thing written the other way round, with a function. The page is changed inside the block: one row per turn.
+
+A loop needs a way to end. One that never ends is the single thing on this bench that can freeze the page — the guard stops it and tells you so, rather than leaving you with a still frame.`,
   task: 'Put the deeds in an array and let a loop write one row into the #ledger list for each of them.',
   hints: [
     'The array is ["Sharpen the quill", "Feed the machine", "Answer the bell"] — square brackets, commas between the items.',

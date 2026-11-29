@@ -10,6 +10,11 @@ export const q10: Quest = {
   story: `The keep keeps one list that matters: what is to be done. It has been a slate, a boy with a good memory, and once a chicken. Now it is yours.
 
 Nothing in this one is new. An input, a button, a click, a new element, and a list that grows. That is the whole of it — which is what the Knight-Architect said about the keep itself, and was, on the whole, right.`,
+  lesson: `Nothing here is new; what is new is the order. One click, and inside it four things happen in a row: read the box, make an element, fill it, put it on the page.
+
+document.createElement("li") makes an element that belongs to no page yet — it exists, and nobody can see it. list.appendChild(element) is the step that puts it into the list, and forgetting it is the oldest bug in this quest.
+
+entry.value = "" afterwards empties the box, so the next deed does not arrive with the last one still in front of it.`,
   task: 'Build the list: a click on the button takes what is typed in the input and adds it to the <ul> as a new <li>.',
   hints: [
     'document.createElement("li") makes the element but puts it nowhere. appendChild is the step that puts it on the page, and forgetting it is the classic bug.',

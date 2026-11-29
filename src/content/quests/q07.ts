@@ -10,6 +10,11 @@ export const q07: Quest = {
   story: `The Warden's problem is not the bell. The bell works. The problem is that nobody is standing next to it, and the Warden has other gates.
 
 An event is the bell ringing. A listener is the instruction you leave behind: when this happens, do that. You hand the machine a function and go back to your desk; it will call you.`,
+  lesson: `An event is something the page does: a click, a key pressed, a page finished loading. addEventListener is how you leave an instruction behind — when this happens, run this function.
+
+The function you hand over is a callback. You do not run it; the page runs it, later, every time the event happens. That is why there are no brackets after its name: bell.addEventListener("click", ring) gives the function over, while ring() would run it once and give nothing.
+
+Because the callback runs later, a value inside it must be read inside it. The count goes up in there, not once at the top where it would happen before anything was clicked.`,
   task: 'Listen for a click on the bell, count the rings in a let, and write the count into #news.',
   hints: [
     'bell.addEventListener("click", () => { … }) — the second thing is a function. Do not put brackets after it; you are handing it over, not calling it.',
