@@ -18,12 +18,19 @@ gives, with a key the player gives, straight from the tab.
 
 ## Scripts
 
-| Command           | What it does                          |
-| ----------------- | ------------------------------------- |
-| `npm run dev`     | Vite dev server                       |
-| `npm run build`   | Production build into `dist/`         |
-| `npm run preview` | Serve the production build locally    |
-| `npm run typecheck` | `tsc --noEmit`                      |
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Vite dev server                                     |
+| `npm run build`   | Typecheck, test, then build into `dist/`            |
+| `npm run preview` | Serve the production build locally                  |
+| `npm run typecheck` | `tsc --noEmit`                                    |
+| `npm run test`    | Run the tests once                                  |
+
+The production build runs the typecheck and the tests before Vite, so neither a
+type error nor a broken check can reach the browser. The tests read what can be
+read without a page: the loop guard, the check toolbox, the scribe's address and
+briefing, and the content itself. Anything that needs a rendered page — focus,
+scrolling, a live answer — is checked by hand.
 
 ## Build stages
 
@@ -33,8 +40,9 @@ gives, with a key the player gives, straight from the tab.
    checks, seals, progress. *(done)*
 3. **The scribe** — settings screen and streaming mentor. *(done)*
    Project storage and single-file export are still to come.
-4. **Visual polish** — woodcut art, knight, hatching, responsive and
-   accessibility pass, site icon. *(next)*
+4. **Visual polish** — the illustration at the idle preview, hatched paper, the
+   site icon, sheets that keep the keyboard inside them, touch-sized controls,
+   and a contrast and motion audit. *(done)*
 
 ## Layout
 
@@ -46,7 +54,8 @@ src/
   i18n/      every user-facing string, behind t()
   storage/   localStorage wrappers (a draft per target, progress, threshold, scribe)
   styles/    design tokens, base styles, component, quest and scribe styles
-  ui/        layout, quest band and index, editor, preview, console, the scribe
+  ui/        layout, quest band, threshold and index, editor, preview, console,
+             the scribe, and the art (the crest, the illustration)
 ```
 
 A quest's checks are static: they read the three ledgers with acorn and
