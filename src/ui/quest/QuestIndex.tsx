@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { QUESTS } from '../../content/quests'
 import type { QuestId } from '../../content/quests/types'
+import { useSheetFocus } from '../../hooks/useSheetFocus'
 import { t } from '../../i18n'
 
 export interface QuestIndexProps {
@@ -26,6 +27,9 @@ export function QuestIndex({
   onClose,
 }: QuestIndexProps) {
   const closeRef = useRef<HTMLButtonElement | null>(null)
+  const panelRef = useRef<HTMLDivElement | null>(null)
+
+  useSheetFocus(panelRef, onClose)
 
   useEffect(() => {
     closeRef.current?.focus()
@@ -37,14 +41,11 @@ export function QuestIndex({
       role="dialog"
       aria-modal="true"
       aria-labelledby="quests-title"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose()
-      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="quests__panel">
+      <div className="quests__panel" ref={panelRef}>
         <div className="quests__head">
           <div>
             <h2 className="quests__title" id="quests-title">

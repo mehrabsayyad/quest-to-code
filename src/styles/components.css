@@ -417,7 +417,16 @@
   gap: var(--sp-3);
   padding: var(--sp-4);
   text-align: center;
-  background: rgba(245, 237, 221, 0.96);
+  /* Warm cream paper, the plate sitting on it — no stripes, no border. */
+  background-color: var(--paper);
+}
+
+.preview__knight {
+  width: min(100%, 32rem);
+  max-width: 88%;
+  max-height: calc(100% - 2rem);
+  height: auto;
+  object-fit: contain;
 }
 
 .preview__empty {
@@ -598,6 +607,16 @@
 
   .topbar__tagline {
     display: none;
+  }
+
+  /* A finger is not a cursor: small furniture keeps a thumb's worth of room. */
+  .btn--small {
+    min-height: 2.25rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .tab {
+    min-height: 2.25rem;
   }
 }
 

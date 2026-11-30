@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { isConfigured, type MentorSettings } from '../../ai/settings'
 import type { MentorMessage, MentorStatus } from '../../hooks/useMentor'
+import { useSheetFocus } from '../../hooks/useSheetFocus'
 import { t } from '../../i18n'
 
 export interface MentorPanelProps {
@@ -37,6 +38,9 @@ export function MentorPanel({
   const [question, setQuestion] = useState('')
   const fieldRef = useRef<HTMLTextAreaElement | null>(null)
   const logRef = useRef<HTMLDivElement | null>(null)
+  const panelRef = useRef<HTMLDivElement | null>(null)
+
+  useSheetFocus(panelRef, onClose)
 
   const configured = isConfigured(settings)
   const thinking = status === 'thinking'
@@ -65,14 +69,11 @@ export function MentorPanel({
       role="dialog"
       aria-modal="true"
       aria-labelledby="scribe-title"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose()
-      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="sheet__panel">
+      <div className="sheet__panel" ref={panelRef}>
         <header className="sheet__head">
           <div>
             <h2 className="sheet__title" id="scribe-title">

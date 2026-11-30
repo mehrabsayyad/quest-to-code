@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
 import type { PreviewStatus } from '../../hooks/usePreview'
+import knightImage from '../../assets/knight-at-work.jpeg'
 import { t } from '../../i18n'
 
 export interface PreviewPanelProps {
@@ -32,6 +33,7 @@ export function PreviewPanel({ frameRef, status, onBreak }: PreviewPanelProps) {
         />
         {idle ? (
           <div className="preview__veil">
+            <img className="preview__knight" src={knightImage} alt="" aria-hidden="true" />
             <p className="preview__empty">{t('preview.empty')}</p>
           </div>
         ) : null}

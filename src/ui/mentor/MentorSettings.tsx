@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { probeMentor, type ProbeResult } from '../../ai/mentor'
 import { normaliseBaseUrl, type MentorSettings as Settings } from '../../ai/settings'
+import { useSheetFocus } from '../../hooks/useSheetFocus'
 import { t } from '../../i18n'
 
 export interface MentorSettingsProps {
@@ -32,6 +33,9 @@ export function MentorSettings({ settings, onSave, onForget, onClose }: MentorSe
 
   const urlRef = useRef<HTMLInputElement | null>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const panelRef = useRef<HTMLDivElement | null>(null)
+
+  useSheetFocus(panelRef, onClose)
 
   useEffect(() => {
     urlRef.current?.focus({ preventScroll: true })
@@ -106,14 +110,11 @@ export function MentorSettings({ settings, onSave, onForget, onClose }: MentorSe
       role="dialog"
       aria-modal="true"
       aria-labelledby="setup-title"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose()
-      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="sheet__panel">
+      <div className="sheet__panel" ref={panelRef}>
         <header className="sheet__head">
           <div>
             <h2 className="sheet__title" id="setup-title">
@@ -226,7 +227,10 @@ export function MentorSettings({ settings, onSave, onForget, onClose }: MentorSe
                 role="group"
                 aria-label={t('mentor.forgetConfirm')}
                 onKeyDown={(event) => {
-                  if (event.key === 'Escape') setForgetting(false)
+                  if (event.key !== 'Escape') return
+                  // The question, not the sheet: Escape answers the smaller one.
+                  event.preventDefault()
+                  setForgetting(false)
                 }}
               >
                 <span className="confirm__text">{t('mentor.forgetConfirm')}</span>
